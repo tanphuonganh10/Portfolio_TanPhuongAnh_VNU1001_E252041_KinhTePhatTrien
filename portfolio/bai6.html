@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 6: Sử Dụng AI Có Trách Nhiệm Trong Học Tập | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==================== 1. ĐỊNH NGHĨA BIẾN MÀU SẮC (AESTHETIC BROWN) ==================== */
+        :root {
+            --bg-primary: #FAF6F0;     /* Nền chính - màu kem sữa ấm */
+            --bg-secondary: #F0EAE1;   /* Nền phụ - màu cát nhạt */
+            --accent-soft: #D6C5B3;    /* Màu nhấn nhẹ - latte sữa */
+            --accent-dark: #8C6A5C;    /* Màu nâu hạt dẻ */
+            --accent-tertiary: #A78B71; /* Màu bổ sung riêng cho phần III */
+            --text-main: #3C2A21;      /* Chữ chính - nâu espresso đậm */
+            --text-muted: #6F5E53;     /* Chữ phụ - nâu tro mềm mại */
+            --white: #FFFFFF;
+            --shadow-soft: 0 10px 30px rgba(140, 106, 92, 0.08);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ==================== 2. THIẾT LẬP CHUNG ==================== */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 120px 20px 80px 20px;
+        }
+
+        /* ==================== 3. THANH ĐIỀU HƯỚNG QUAY LẠI ==================== */
+        header {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1000px;
+            background-color: rgba(250, 246, 240, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-radius: 50px;
+            border: 1px solid rgba(140, 106, 92, 0.15);
+            box-shadow: var(--shadow-soft);
+            padding: 12px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .btn-back {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent-dark);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-back:hover {
+            color: var(--text-main);
+            transform: translateX(-3px);
+        }
+
+        /* ==================== 4. TIÊU ĐỀ BÀI BÁO CÁO ==================== */
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .page-tag {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent-dark);
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0 0 15px 0;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+
+        .page-meta {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* ==================== 5. CẤU TRÚC KHỐI NỘI DUNG ==================== */
+        .content-section {
+            background-color: var(--white);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(140, 106, 92, 0.05);
+            margin-bottom: 40px;
+        }
+
+        .section-h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            color: var(--text-main);
+            margin-top: 0;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--bg-secondary);
+            padding-bottom: 10px;
+        }
+
+        .section-h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--accent-dark);
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        /* Khối lưới phân chia */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .policy-card {
+            background-color: var(--bg-primary);
+            border-radius: 16px;
+            padding: 24px;
+            border-left: 4px solid var(--accent-dark);
+        }
+
+        .policy-card h4 {
+            margin: 0 0 12px 0;
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        /* Khối hiển thị đầu ra của AI */
+        .ai-output-box {
+            background: #FCFAFA;
+            border: 1px solid rgba(140, 106, 92, 0.15);
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 15px;
+        }
+
+        .chapter-title {
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 15px;
+            display: block;
+        }
+
+        .prompt-echo {
+            background-color: var(--bg-secondary);
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-style: italic;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        /* ==================== THIẾT KẾ PHẦN III (ETHICS SECTION) ==================== */
+        .ethics-container {
+            background-color: #F7F3ED; /* Màu nền ấm riêng biệt cho phần 3 */
+            border-left: 6px solid var(--accent-tertiary);
+        }
+
+        .ethics-card-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .ethics-row {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(140, 106, 92, 0.03);
+        }
+
+        .ethics-split {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .ethics-sub-box {
+            padding: 15px 20px;
+            border-radius: 12px;
+        }
+        
+        .ethics-sub-box.positive {
+            background-color: #F1EFEA;
+            border-top: 3px solid var(--accent-tertiary);
+        }
+
+        .ethics-sub-box.negative {
+            background-color: #EAE3DA;
+            border-top: 3px solid var(--text-muted);
+        }
+
+        .ethics-sub-box h5 {
+            margin: 0 0 8px 0;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .ethics-sub-box p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* Lưới 6 nguyên tắc */
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .principle-item {
+            background-color: #FDFCFB;
+            border: 1px solid var(--bg-secondary);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+            transition: var(--transition);
+        }
+
+        .principle-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-soft);
+        }
+
+        .principle-num {
+            display: inline-block;
+            background-color: var(--accent-dark);
+            color: var(--white);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .principle-title {
+            font-weight: 600;
+            color: var(--text-main);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* Khối trưng bày hình ảnh / Infographic */
+        .image-showcase {
+            text-align: center;
+            margin-top: 30px;
+            background-color: var(--bg-primary);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px dashed var(--accent-soft);
+        }
+
+        .image-showcase img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .image-caption {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        /* Danh sách tùy chỉnh */
+        ul, ol {
+            padding-left: 20px;
+            color: var(--text-muted);
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* ==================== 6. CHÂN TRANG ==================== */
+        footer {
+            background-color: var(--text-main);
+            color: var(--bg-primary);
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.85rem;
+            border-radius: 24px 24px 0 0;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding-top: 100px; }
+            .page-title { font-size: 1.8rem; }
+            .content-section { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- THANH ĐIỀU HƯỚNG QUAY LẠI TRANG CHỦ -->
+    <header>
+        <div class="logo">Portfolio</div>
+        <a href="index.html#projects" class="btn-back">
+            ← Quay lại Trang chủ
+        </a>
+    </header>
+
+    <div class="container">
+        
+        <!-- TIÊU ĐỀ BÁO CÁO -->
+        <div class="page-header">
+            <span class="page-tag">Báo cáo thực hành</span>
+            <h1 class="page-title">Sử Dụng AI Có Trách Nhiệm<br>Trong Học Tập Và Nghiên Cứu</h1>
+            <div class="page-meta">Học phần: Nhập môn Công nghệ số & Trí tuệ nhân tạo</div>
+        </div>
+
+        <!-- PHẦN I -->
+        <div class="content-section">
+            <h2 class="section-h2">I. Chính Sách UEB Về Việc Sử Dụng AI Trong Học Tập</h2>
+            <p style="margin-top: 0; color: var(--text-muted);">Trường Đại học Kinh tế - ĐHQGHN (UEB) luôn khuyến khích sự đổi mới sáng tạo, chuyển đổi số và ứng dụng công nghệ cao. Tuy nhiên, nhà trường đặt ra các ranh giới nghiêm ngặt nhằm bảo vệ tính liêm chính học thuật.</p>
+            
+            <div class="grid-2">
+                <div class="policy-card">
+                    <h4>Khuyến khích ứng dụng có kiểm soát</h4>
+                    <p style="margin: 0; font-size: 0.95rem; color: var(--text-muted);">Hỗ trợ tìm kiếm ý tưởng, tối ưu hóa cấu trúc bài nghiên cứu, sửa lỗi ngữ pháp hoặc hỗ trợ dịch thuật tài liệu nước ngoài thông qua các công cụ như ChatGPT, Gemini, Copilot.</p>
+                </div>
+                <div class="policy-card">
+                    <h4>Quy định về Liêm chính học thuật</h4>
+                    <p style="margin: 0; font-size: 0.95rem; color: var(--text-muted);">Áp dụng quy chế chặt chẽ chống đạo văn. Mọi hành vi sao chép nguyên văn đầu ra của AI rồi biến thành sản phẩm cá nhân không qua xử lý, kiểm chứng hay trích dẫn đều bị coi là gian lận.</p>
+                </div>
+            </div>
+            
+            <div class="policy-card" style="margin-top: 20px; width: 100%;">
+                <h4>Yêu cầu minh bạch</h4>
+                <p style="margin: 0; font-size: 0.95rem; color: var(--text-muted);">Khi thực hiện tiểu luận, nghiên cứu khoa học (NCKH) hay khóa luận, sinh viên bắt buộc phải công khai công cụ đã sử dụng và mô tả chi tiết mục đích sử dụng. Hệ thống quét đạo văn Turnitin của trường liên tục cập nhật tính năng phát hiện văn bản AI.</p>
+            </div>
+        </div>
+
+        <!-- PHẦN II -->
+        <div class="content-section">
+            <h2 class="section-h2">II. Thực Hiện Nhiệm Vụ Học Tập Với Sự Hỗ Trợ Của AI</h2>
+            <p style="margin-top: 0; color: var(--text-muted);"><strong>Nhiệm vụ:</strong> Tổng hợp tài liệu và lập dàn ý cho một bài tiểu luận.<br>
+            <strong>Chủ đề:</strong> Tác động của chuyển đổi số đến năng lực cạnh tranh của các doanh nghiệp vừa và nhỏ (SMEs) tại Việt Nam.</p>
+
+            <h3 class="section-h3">1. Các Prompt Đã Sử Dụng</h3>
+            <div class="prompt-echo"><strong>Prompt 1:</strong> "Giả sử bạn là sinh viên năm nhất ngành Phân tích dữ liệu kinh tế đang làm tiểu luận về đề tài 'Tác động của chuyển đổi số đến năng lực cạnh tranh của các doanh nghiệp SMEs tại Việt Nam', hãy tổng hợp các khía cạnh lý thuyết và thực tiễn quan trọng cần có trong bài bằng một dàn ý chi tiết."</div>
+            <div class="prompt-echo"><strong>Prompt 2:</strong> "Từ dàn ý trên, ở phần thực trạng, hãy đưa vào các chỉ số hoặc mô hình kinh tế để đo lường mức độ chuyển đổi số và năng lực cạnh tranh của doanh nghiệp."</div>
+
+            <h3 class="section-h3">2. Đầu Xuất Của Hệ Thống AI</h3>
+            
+            <div class="ai-output-box">
+                <strong style="color: var(--accent-dark);">[Kết quả đầu ra từ Prompt 1]</strong>
+                <span class="chapter-title">CHƯƠNG 1: CƠ SỞ LÝ LUẬN</span>
+                <ul>
+                    <li>Khái niệm: Khối SMEs, Chuyển đổi số (Số hóa dữ liệu → Số hóa quy trình → Chuyển đổi số) và Năng lực cạnh tranh.</li>
+                    <li>Khung lý thuyết ứng dụng: Lý thuyết dựa trên nguồn lực (RBV) và Khung năng lực động (Dynamic Capabilities).</li>
+                    <li>Cơ chế tác động: Tối ưu chi phí vận hành, nâng cao hiệu quả ra quyết định dựa trên dữ liệu, và tối ưu trải nghiệm khách hàng.</li>
+                </ul>
+
+                <span class="chapter-title">CHƯƠNG 2: THỰC TRẠNG CHUYỂN ĐỔI SỐ CỦA SMEs TẠI VIỆT NAM</span>
+                <ul>
+                    <li>Bối cảnh vĩ mô: Chính sách hỗ trợ của Chính phủ và làn sóng công nghệ từ sau dịch COVID-19.</li>
+                    <li>Thực trạng triển khai: Mức độ sẵn sàng công nghệ; các công cụ phổ biến đang áp dụng (Cloud, ERP, E-commerce).</li>
+                    <li>Đánh giá tác động đến năng lực cạnh tranh:
+                        <ul>
+                            <li>Mặt tích cực: Tăng năng suất, mở rộng thị trường, linh hoạt theo dữ liệu thời gian thực (real-time data).</li>
+                            <li>Hạn chế/Rào cản: Thiếu vốn đầu tư, thiếu nhân sự có kỹ năng số, rủi ro bảo mật thông tin.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <span class="chapter-title">CHƯƠNG 3: GIẢI PHÁP VÀ KIẾN NGHỊ</span>
+                <ul>
+                    <li>Cho doanh nghiệp (SMEs): Chiến lược chuyển đổi từng bước (ưu tiên cốt lõi), xây dựng văn hóa dữ liệu (Data Culture), tận dụng nền tảng dùng chung (SaaS).</li>
+                    <li>Cho vĩ mô: Hoàn thiện hành lang pháp lý kinh tế số, tăng cường các gói tín dụng và đào tạo chuyên sâu.</li>
+                </ul>
+                <p style="margin-bottom: 0;"><strong>PHẦN KẾT LUẬN:</strong> Khẳng định vai trò sống còn của chuyển đổi số và tóm lược các đề xuất cốt lõi.</p>
+            </div>
+
+            <div class="ai-output-box" style="margin-top: 20px;">
+                <strong style="color: var(--accent-dark);">[Kết quả bổ sung từ Prompt 2]</strong>
+                <span class="chapter-title">1. Bộ chỉ số đo lường Mức độ Chuyển đổi số</span>
+                <p style="margin: 5px 0; font-size: 0.95rem;">Áp dụng Khung đánh giá mức độ sẵn sàng chuyển đổi số (DPI) của Bộ Kế hoạch và Đầu tư Việt Nam:</p>
+                <ul>
+                    <li>Hạ tầng & Công nghệ: Tỷ lệ thiết bị số, mức độ ứng dụng Điện toán đám mây (Cloud), An toàn thông tin.</li>
+                    <li>Ứng dụng quản trị: Tỷ lệ triển khai các phần mềm cốt lõi (ERP, CRM, HRM, hóa đơn điện tử).</li>
+                    <li>Thương mại điện tử: Tỷ trọng doanh thu từ kênh trực tuyến (Website, sàn TMĐT, Social Commerce).</li>
+                </ul>
+
+                <span class="chapter-title">2. Bộ chỉ số đo lường Năng lực cạnh tranh</span>
+                <ul>
+                    <li><strong>Hiệu quả tài chính:</strong> Tốc độ tăng trưởng doanh thu; Tỷ suất sinh lời (ROA, ROE, ROI).</li>
+                    <li><strong>Hiệu quả vận hành:</strong> Năng suất lao động (Doanh thu hoặc sản lượng chia cho tổng nhân sự); Tỷ lệ chi phí vận hành/Doanh thu.</li>
+                </ul>
+            </div>
+
+            <h3 class="section-h3">3. Cách Đánh Giá, Chỉnh Sửa Và Tích Hợp</h3>
+            <ul>
+                <li><strong>Đánh giá tính hợp lý:</strong> Dàn ý rất logic nhưng hơi rộng, mang tính lý thuyết chung chung.</li>
+                <li><strong>Chỉnh sửa:</strong> Chủ động định hướng tìm kiếm báo cáo thực tế để lấy số liệu chuẩn xác, tránh việc để AI tự tạo dữ liệu giả; loại bỏ lý thuyết sâu về kỹ thuật để tập trung vào khía cạnh kinh tế quản trị.</li>
+                <li><strong>Tích hợp:</strong> Giữ bộ khung chương mục từ AI, phối hợp kiến thức bài giảng để tự viết lại dàn ý cá nhân hóa.</li>
+                <li><strong>Trích dẫn minh bạch:</strong> Trình bày công khai phần sử dụng AI trong bài tiểu luận nhằm bảo đảm liêm chính học thuật.</li>
+            </ul>
+        </div>
+
+        <!-- PHẦN III: THIẾT KẾ ĐẸP MẮT & KHÁC BIỆT KHOA HỌC -->
+        <div class="content-section ethics-container">
+            <h2 class="section-h2" style="border-bottom-color: rgba(140, 106, 92, 0.15);">III. Phân Tích Các Vấn Đề Đạo Đức Trong Học Thuật</h2>
+            <p style="margin-top: 0; color: var(--text-muted);">Phân tích ranh giới và các thách thức trọng tâm khi đưa trí tuệ nhân tạo tham gia vào môi trường nghiên cứu đại học.</p>
+            
+            <div class="ethics-card-grid">
+                <!-- Cặp đối lập 1 -->
+                <div class="ethics-row">
+                    <strong style="color: var(--text-main); font-size: 1.1rem; display: block; margin-bottom: 5px;">1. Phân định quyền hạn xử lý tác vụ</strong>
+                    <div class="ethics-split">
+                        <div class="ethics-sub-box positive">
+                            <h5>Hỗ trợ hợp lý</h5>
+                            <p>AI đóng vai trò "trợ lý" hỗ trợ tìm ý tưởng, lập cấu trúc dàn ý, giải thích thuật ngữ hoặc soát lỗi chính tả. Người học giữ quyền chủ động lập luận và đưa ra kết luận.</p>
+                        </div>
+                        <div class="ethics-sub-box negative">
+                            <h5>Gian lận học thuật</h5>
+                            <p>AI biến thành "người viết hộ" khi người học sao chép nguyên văn toàn bộ kết quả mà không có sự tham gia của tư duy cá nhân.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cặp đối lập 2 -->
+                <div class="ethics-row">
+                    <strong style="color: var(--text-main); font-size: 1.1rem; display: block; margin-bottom: 5px;">2. Bản quyền dữ liệu & Sở hữu trí tuệ</strong>
+                    <div class="ethics-split">
+                        <div class="ethics-sub-box positive">
+                            <h5>Thách thức tích hợp</h5>
+                            <p>AI tổng hợp từ nguồn dữ liệu sẵn có nên có nguy cơ vô tình "xào nấu" chất xám học giả khác mà không ghi nhận.</p>
+                        </div>
+                        <div class="ethics-sub-box negative">
+                            <h5>Hiện tượng ảo tưởng</h5>
+                            <p>Hệ thống AI dễ tự tạo ra số liệu, nguồn trích dẫn không có thật (hallucination). Nghiên cứu sẽ mất đi giá trị nếu thiếu bước đối chiếu thủ công.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cặp đối lập 3 -->
+                <div class="ethics-row">
+                    <strong style="color: var(--text-main); font-size: 1.1rem; display: block; margin-bottom: 5px;">3. Tác động năng lực tư duy lâu dài</strong>
+                    <div class="ethics-split">
+                        <div class="ethics-sub-box positive">
+                            <h5>Cơ hội cải thiện</h5>
+                            <p>Giúp tinh giản các tác vụ có tính lặp lại, giải phóng năng lực trí tuệ tập trung sâu vào phản biện cấp cao.</p>
+                        </div>
+                        <div class="ethics-sub-box negative">
+                            <h5>Nguy cơ thụ động</h5>
+                            <p>Nếu quá phụ thuộc, sinh viên dễ rơi vào trạng thái "lười tư duy", làm thui chột khả năng viết độc lập và năng lực tự giải quyết vấn đề.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHẦN IV -->
+        <div class="content-section">
+            <h2 class="section-h2">IV. Bộ Nguyên Tắc Cá Nhân Về Sử Dụng AI Có Trách Nhiệm</h2>
+            <p style="margin-top: 0; color: var(--text-muted);">Để đảm bảo việc học tập đạt hiệu quả cao và tuân thủ chuẩn mực đạo đức học thuật tại UEB:</p>
+
+            <div class="principles-grid">
+                <div class="principle-item">
+                    <span class="principle-num">1</span>
+                    <span class="principle-title">Tư duy đi trước, công cụ theo sau</span>
+                    <span style="font-size: 0.9rem; color: var(--text-muted);">Luôn tự suy nghĩ, định hình quan điểm trước khi mở bất kỳ công cụ AI nào.</span>
+                </div>
+                <div class="principle-item">
+                    <span class="principle-num">2</span>
+                    <span class="principle-title">Kiểm chứng độc lập</span>
+                    <span style="font-size: 0.9rem; color: var(--text-muted);">Đối chiếu lại toàn bộ số liệu, định lý hay nguồn trích dẫn với giáo trình hoặc nguồn chính thống.</span>
+                </div>
+                <div class="principle-item">
+                    <span class="principle-num">3</span>
+                    <span class="principle-title">Minh bạch và trung thực</span>
+                    <span style="font-size: 0.9rem; color: var(--text-muted);">Sẵn sàng ghi rõ việc sử dụng AI hỗ trợ ở phần danh mục tài liệu tham khảo hoặc phụ lục.</span>
+                </div>
+                <div class="principle-item">
+                    <span class="principle-num">4</span>
+                    <span class="principle-title">Không Copy-Paste</span>
+                    <span style="font-size: 0.9rem; color: var(--text-muted);">Chỉ tiếp thu ý tưởng, sau đó diễn đạt lại hoàn toàn bằng ngôn ngữ và sự hiểu biết của chính mình.</span>
+                </div>
+                <div class="principle-item">
+                    <span class="principle-num">5</span>
+                    <span class="principle-title">Bảo mật thông tin</span>
+                    <span style="font-size: 0.9rem; color: var(--text-muted);">Tuyệt đối không tải lên dữ liệu nội bộ trường học hoặc thông tin cá nhân của người khác.</span>
+                </div>
+                <div class="principle-item">
+                    <span class="principle-num">6</span>
+                    <span class="principle-title">Phát triển kỹ năng cốt lõi</span>
+                    <span style="font-size: 0.9rem; color: var(--text-muted);">Dùng công cụ để học cách lập luận, viết tốt hơn chứ không phải để né tránh việc tư duy.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHẦN V -->
+        <div class="content-section">
+            <h2 class="section-h2">V. Infographic Minh Họa Trách Nhiệm Học Thuật</h2>
+            
+            <div class="image-showcase">
+                <!-- Chèn hình ảnh đúng tên file được yêu cầu -->
+                <img src="anhthem6.png" alt="Sử dụng AI có trách nhiệm trong học thuật">
+                <div class="image-caption">Sơ đồ tư duy minh họa: Nguyên tắc, Hướng dẫn và Thực hành tốt nhất.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CHÂN TRANG -->
+    <footer>
+        <div class="footer-logo">MyPortfolio.</div>
+        <p>Kiến tạo kỹ năng số - Nâng tầm tương lai.</p>
+        <div style="opacity: 0.5; font-size: 0.75rem; margin-top: 10px;">
+            © 2026 Made by Tân Phương Anh • Bài tập thực hành Công nghệ số
+        </div>
+    </footer>
+
+</body>
+</html>

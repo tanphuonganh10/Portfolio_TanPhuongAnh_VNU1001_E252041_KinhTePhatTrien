@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 1: Thao tác với Thư mục và Tệp tin</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Nút quay lại thiết kế dạng Button hiện đại */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+            margin-bottom: 30px;
+        }
+
+        .back-link:hover {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Tiêu đề chính trang nhã */
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        /* Khung chứa các bước thực hành */
+        .step-list {
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+        }
+
+        .step-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Header của từng bước có Icon và Tiêu đề */
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 15px;
+        }
+
+        .step-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(37, 99, 235, 0.1);
+            color: var(--primary-color);
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .step-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        .step-desc {
+            color: var(--text-muted);
+            margin: 0 0 20px 0;
+            font-size: 1rem;
+            padding-left: 54px; /* Căn lề thẳng với tiêu đề bên dưới icon */
+        }
+
+        .step-desc code {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            font-size: 0.9em;
+        }
+
+        /* Vùng hiển thị hình ảnh */
+        .img-wrapper {
+            margin-left: 54px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background-color: #f1f5f9;
+        }
+
+        .step-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .img-wrapper:hover .step-img {
+            transform: scale(1.02); /* Hiệu ứng zoom nhẹ khi rê chuột vào ảnh */
+        }
+
+        @media (max-width: 640px) {
+            .step-desc, .img-wrapper {
+                margin-left: 0;
+            }
+            .step-header {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Nút quay lại trang chủ -->
+        <a href="index.html" class="back-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Quay lại trang chủ
+        </a>
+
+        <header>
+            <h1>BÀI 1: THAO TÁC VỚI THƯ MỤC VÀ TỆP TIN</h1>
+            <p>Hướng dẫn từng bước quản lý hệ thống dữ liệu trên Windows</p>
+        </header>
+
+        <div class="step-list">
+            <!-- Bước 1 -->
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-icon">01</div>
+                    <h3 class="step-title">Mở File Explorer & Truy cập This PC</h3>
+                </div>
+                <p class="step-desc">Khởi động ứng dụng File Explorer, click chọn mục <strong>This PC</strong> từ thanh điều hướng nhanh bên trái để bắt đầu truy cập vào phân vùng các ổ đĩa.</p>
+                <div class="img-wrapper">
+                    <img src="buoc_1.png" alt="Hình ảnh Bước 1" class="step-img">
+                </div>
+            </div>
+
+            <!-- Bước 2 -->
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-icon">02</div>
+                    <h3 class="step-title">Tạo Thư Mục Gốc Mới</h3>
+                </div>
+                <p class="step-desc">Truy cập vào ổ đĩa mục tiêu (ví dụ: <code>DaTa (D:)</code>). Click chuột phải vào vùng trống bất kỳ, chọn <strong>New</strong> &rarr; <strong>Folder</strong> rồi đổi tên thư mục thành <code>ThucHanh-Tân Phương Anh</code>.</p>
+                <div class="img-wrapper">
+                    <img src="buoc_2.png" alt="Hình ảnh Bước 2" class="step-img">
+                </div>
+            </div>
+
+            <!-- Bước 3 -->
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-icon">03</div>
+                    <h3 class="step-title">Khởi Tạo Tệp Tin Văn Bản</h3>
+                </div>
+                <p class="step-desc">Mở thư mục vừa tạo. Click chuột phải tại vùng trống bên trong thư mục, chọn lệnh <strong>New</strong> &rarr; <strong>Text Document</strong> để chuẩn bị tạo một file văn bản thô.</p>
+                <div class="img-wrapper">
+                    <img src="buoc_3.png" alt="Hình ảnh Bước 3" class="step-img">
+                </div>
+            </div>
+
+            <!-- Bước 4 -->
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-icon">04</div>
+                    <h3 class="step-title">Thiết Lập Tên Tệp Tin</h3>
+                </div>
+                <p class="step-desc">Nhập tên chính xác cho file văn bản mới khởi tạo là <code>GhiChuQuanTrong.txt</code> rồi nhấn Enter để xác nhận định dạng.</p>
+                <div class="img-wrapper">
+                    <img src="buoc_4.png" alt="Hình ảnh Bước 4" class="step-img">
+                </div>
+            </div>
+
+            <!-- Bước 5 -->
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-icon">05</div>
+                    <h3 class="step-title">Sử Dụng Tính Năng Đổi Tên (Rename)</h3>
+                </div>
+                <p class="step-desc">Nhấp chọn file văn bản, kích hoạt công cụ đổi tên (hoặc ấn phím F2) để chỉnh sửa tên file từ <code>GhiChuQuanTrong.txt</code> gọn lại thành <code>GhiChu.txt</code>.</p>
+                <div class="img-wrapper">
+                    <img src="buoc_5.png" alt="Hình ảnh Bước 5" class="step-img">
+                </div>
+            </div>
+
+            <!-- Bước 6 -->
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-icon">06</div>
+                    <h3 class="step-title">Tạo Thư Mục Con (Subfolder)</h3>
+                </div>
+                <p class="step-desc">Tiếp tục thực hiện thao tác click chuột phải, chọn <strong>New</strong> &rarr; <strong>Folder</strong> nằm trong không gian gốc để tạo một thư mục con mới mang tên <code>TaiLieu</code>.</p>
+                <div class="img-wrapper">
+                    <img src="buoc_6.png" alt="Hình ảnh Bước 6" class="step-img">
+                </div>
+            </div>
+
+            <!-- Bước 7 -->
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-icon">07</div>
+                    <h3 class="step-title">Di Chuyển Tệp Tin Vào Thư Mục Con</h3>
+                </div>
+                <p class="step-desc">Chọn tệp tin văn bản hiện có, sử dụng tổ hợp phím Cut/Copy (hoặc dùng menu công cụ) và Paste trực tiếp nó vào bên trong thư mục con <code>TaiLieu</code>.</p>
+                <div class="img-wrapper">
+                    <img src="buoc_7.png" alt="Hình ảnh Bước 7" class="step-img">
+                </div>
+            </div>
+
+            <!-- Bước 8 -->
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-icon">08</div>
+                    <h3 class="step-title">Khởi Tạo Thư Mục Thử Nghiệm</h3>
+                </div>
+                <p class="step-desc">Thực hiện thao tác tạo một thư mục mang tên đặc biệt là <code>DiChuyen.txt</code> bên trong vùng không gian của thư mục <code>TaiLieu</code> để chuẩn bị điều hướng cấu trúc.</p>
+                <div class="img-wrapper">
+                    <img src="buoc_8.png" alt="Hình ảnh Bước 8" class="step-img">
+                </div>
+            </div>
+
+            <!-- Bước 9 -->
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-icon">09</div>
+                    <h3 class="step-title">Điều Hướng Cấu Trúc Thư Mục</h3>
+                </div>
+                <p class="step-desc">Chọn và thực hiện chuyển đổi vị trí của thư mục <code>DiChuyen.txt</code> dịch chuyển ra ngoài để nằm song song cùng cấp với thư mục gốc <code>ThucHanh-Tân Phương Anh</code>.</p>
+                <div class="img-wrapper">
+                    <img src="buoc_9.png" alt="Hình ảnh Bước 9" class="step-img">
+                </div>
+            </div>
+
+            <!-- Bước 10 -->
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-icon">10</div>
+                    <h3 class="step-title">Xóa Dữ Liệu & Thao Tác Với Thùng Rác</h3>
+                </div>
+                <p class="step-desc">Chọn các thư mục hoặc tệp tin không còn giá trị sử dụng (ví dụ: <code>DiChuyen.txt</code>), nhấp chuột chọn biểu tượng thùng rác (Delete) trên thanh tác vụ để tiến hành dọn dẹp hệ thống.</p>
+                <div class="img-wrapper">
+                    <img src="buoc_10.png" alt="Hình ảnh Bước 10" class="step-img">
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

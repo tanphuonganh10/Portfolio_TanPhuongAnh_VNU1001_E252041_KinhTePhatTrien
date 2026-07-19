@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 4: Báo cáo sử dụng các công cụ hợp tác trực tuyến</title>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --trello-color: #0079bf;
+            --docs-color: #2684fc;
+            --drive-color: #ffba00;
+            --discord-color: #5865f2;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Nút quay lại trang chủ */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+            margin-bottom: 30px;
+        }
+
+        .back-link:hover {
+            color: #4f46e5;
+            border-color: #4f46e5;
+            box-shadow: 0 2px 8px rgba(79, 70, 229, 0.1);
+        }
+
+        /* Banner tiêu đề hoành tráng */
+        header {
+            background: var(--primary-gradient);
+            color: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.2);
+        }
+
+        header h2 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #c7d2fe;
+            margin: 0 0 10px 0;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin: 0;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        /* Khung nội dung chung */
+        .section-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            color: var(--text-dark);
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 12px;
+        }
+
+        /* Lựa chọn công cụ - Grid Layout */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .tool-box {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            background-color: #fafafa;
+            transition: all 0.2s ease;
+        }
+
+        .tool-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .tool-trello { border-top: 4px solid var(--trello-color); }
+        .tool-docs { border-top: 4px solid var(--docs-color); }
+        .tool-drive { border-top: 4px solid var(--drive-color); }
+        .tool-discord { border-top: 4px solid var(--discord-color); }
+
+        /* Nhiệm vụ cá nhân - List */
+        .task-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .task-item {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #6366f1;
+        }
+
+        .task-item h4 {
+            margin: 0 0 8px 0;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+
+        /* Thách thức và giải pháp */
+        .challenge-box {
+            margin-bottom: 25px;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .challenge-title {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px 20px;
+            font-weight: 600;
+        }
+
+        .solution-title {
+            background: #f0fdf4;
+            color: #166534;
+            padding: 12px 20px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .general-review {
+            background: linear-gradient(to right, #f0fdf4, #ecfdf5);
+            border: 1px solid #bbf7d0;
+            padding: 20px;
+            border-radius: 12px;
+            color: #166534;
+        }
+
+        /* Minh chứng hình ảnh */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .gallery-item {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .gallery-caption {
+            padding: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            background: #f1f5f9;
+            color: var(--text-dark);
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .img-container {
+            background: #f8fafc;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Hiệu ứng di chuột và click cho ảnh */
+        .img-link {
+            display: block;
+            width: 100%;
+            cursor: zoom-in;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: block;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .img-link:hover .gallery-img {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        @media (max-width: 768px) {
+            .tools-grid, .task-list, .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            header h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Nút quay lại trang chủ -->
+        <a href="index.html" class="back-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Quay lại trang chủ
+        </a>
+
+        <!-- Header báo cáo -->
+        <header>
+            <h2>Báo cáo thực hành nhóm số hóa</h2>
+            <h1>SỬ DỤNG CÁC CÔNG CỤ HỢP TÁC TRỰC TUYẾN TRONG THỰC HIỆN DỰ ÁN</h1>
+        </header>
+
+        <!-- 1. Giới thiệu -->
+        <div class="section-card">
+            <div class="section-title">1. Giới thiệu dự án</div>
+            <p>Trong quá trình học tập, em đã tham gia làm việc nhóm để thực hiện một dự án nhỏ. Dự án yêu cầu các thành viên phối hợp với nhau từ xa, sử dụng các công cụ trực tuyến để quản lý công việc, trao đổi và hoàn thiện sản phẩm. Bài viết này tập trung vào vai trò và trải nghiệm cá nhân của em trong suốt quá trình tham gia dự án.</p>
+        </div>
+
+        <!-- 2. Lựa chọn và sử dụng công cụ -->
+        <div class="section-card">
+            <div class="section-title">2. Lựa chọn & Sử dụng công cụ trực tuyến</div>
+            <div class="tools-grid">
+                <div class="tool-box tool-trello">
+                    <div class="tool-header" style="color: var(--trello-color);">
+                        Trello (Quản lý dự án)
+                    </div>
+                    <p>Sử dụng để theo dõi tiến độ công việc. Các nhiệm vụ được chia thành từng thẻ (card), sắp xếp theo các cột trực quan như “To do”, “Doing” và “Done”. Giúp dễ dàng quản lý đầu việc cá nhân và nắm bắt tiến độ nhóm.</p>
+                </div>
+
+                <div class="tool-box tool-docs">
+                    <div class="tool-header" style="color: var(--docs-color);">
+                        Google Docs (Soạn thảo tài liệu)
+                    </div>
+                    <p>Sử dụng để cùng các thành viên chỉnh sửa đồng thời nội dung bài làm. Cho phép viết, sửa và nhận xét trực tiếp. Tính năng lưu lịch sử chỉnh sửa giúp theo dõi rõ ràng đóng góp của từng cá nhân.</p>
+                </div>
+
+                <div class="tool-box tool-drive">
+                    <div class="tool-header" style="color: var(--drive-color);">
+                        Google Drive (Lưu trữ dữ liệu)
+                    </div>
+                    <p>Nơi lưu trữ tập trung toàn bộ tài liệu, hình ảnh và file liên quan đến dự án. Việc phân chia, sắp xếp hệ thống thư mục rõ ràng giúp tối ưu hóa việc tìm kiếm và chia sẻ dữ liệu nhóm.</p>
+                </div>
+
+                <div class="tool-box tool-discord">
+                    <div class="tool-header" style="color: var(--discord-color);">
+                        Discord (Giao tiếp nhóm)
+                    </div>
+                    <p>Sử dụng làm kênh tương tác chính để trao đổi thông tin nhanh, thảo luận chuyên sâu và họp trực tuyến. Nhờ đó, việc kết nối diễn ra thuận tiện và tức thời bất kể khoảng cách địa lý.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Thực hiện nhiệm vụ cá nhân -->
+        <div class="section-card">
+            <div class="section-title">3. Nhiệm vụ cá nhân đã hoàn thành</div>
+            <p style="margin-bottom: 20px;">Trong thời gian 1 tuần thực hiện dự án, em đã chủ động hoàn thành xuất sắc các hạng mục công việc sau:</p>
+            <div class="task-list">
+                <div class="task-item">
+                    <h4>Tự quản lý công việc</h4>
+                    <p>Chủ động cập nhật danh sách nhiệm vụ trên Trello, thiết lập thời hạn cụ thể và bám sát tiến độ hoàn thành, đảm bảo không bị chậm trễ.</p>
+                </div>
+                <div class="task-item">
+                    <h4>Đóng góp nội dung bài học</h4>
+                    <p>Trực tiếp tham gia viết nội dung, chỉnh sửa văn bản trên file Google Docs chung, tích cực nhận xét đóng góp để cải tiến bài làm.</p>
+                </div>
+                <div class="task-item">
+                    <h4>Tương tác hiệu quả với nhóm</h4>
+                    <p>Thường xuyên tham gia thảo luận trên kênh Discord, đưa ra quan điểm cá nhân và phản hồi các thành viên để thống nhất hướng đi.</p>
+                </div>
+                <div class="task-item">
+                    <h4>Quản lý tài liệu khoa học</h4>
+                    <p>Sắp xếp tài liệu cá nhân trên Google Drive theo cấu trúc rõ ràng, đặt tên file đồng bộ để tối ưu thời gian tìm kiếm, tránh nhầm lẫn.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Nhật ký minh chứng -->
+        <div class="section-card">
+            <div class="section-title">4. Nhật ký minh chứng hoạt động</div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-caption">Quản lý tiến độ công việc trên Trello</div>
+                    <div class="img-container">
+                        <a href="trello.png" target="_blank" class="img-link">
+                            <img src="trello.png" alt="Minh chứng Trello" class="gallery-img">
+                        </a>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-caption">Lịch sử chỉnh sửa nội dung trên Google Docs</div>
+                    <div class="img-container">
+                        <a href="googledocs.png" target="_blank" class="img-link">
+                            <img src="googledocs.png" alt="Minh chứng Google Docs" class="gallery-img">
+                        </a>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-caption">Đoạn hội thoại thảo luận trên Discord</div>
+                    <div class="img-container">
+                        <a href="discord.png" target="_blank" class="img-link">
+                            <img src="discord.png" alt="Minh chứng Discord" class="gallery-img">
+                        </a>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-caption">Cấu trúc sắp xếp dữ liệu trên Google Drive</div>
+                    <div class="img-container">
+                        <a href="googledrive.png" target="_blank" class="img-link">
+                            <img src="googledrive.png" alt="Minh chứng Google Drive" class="gallery-img">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Thách thức gặp phải và cách giải quyết -->
+        <div class="section-card">
+            <div class="section-title">5. Thách thức gặp phải & Cách giải quyết</div>
+            
+            <div class="challenge-box">
+                <div class="challenge-title">Thách thức 1: Đồng bộ thời gian và tiến độ nhóm</div>
+                <div class="solution-title">
+                    <strong>Giải pháp:</strong> Đề xuất sử dụng Trello để kiểm soát tiến độ thời gian thực, cài đặt deadline cụ thể và duy trì thói quen rà soát công việc mỗi ngày để giảm thiểu việc chậm trễ.
+                </div>
+            </div>
+
+            <div class="challenge-box">
+                <div class="challenge-title">Thách thức 2: Hạn chế trong giao tiếp trực tuyến (Dễ gây hiểu lầm qua tin nhắn)</div>
+                <div class="solution-title">
+                    <strong>Giải pháp:</strong> Chủ động đề xuất kết hợp nhắn tin và họp Voice call trực tiếp trên Discord khi bàn bạc công việc quan trọng; diễn đạt có cấu trúc rõ ràng.
+                </div>
+            </div>
+
+            <div class="challenge-box">
+                <div class="challenge-title">Thách thức 3: Chênh lệch mức độ đóng góp giữa các thành viên</div>
+                <div class="solution-title">
+                    <strong>Giải pháp:</strong> Chủ động nhận thêm phần việc nặng trong giai đoạn cao điểm, đồng thời minh bạch hóa tiến độ phân công nhiệm vụ cụ thể trên Trello nhằm nâng cao ý thức trách nhiệm chung.
+                </div>
+            </div>
+
+            <div class="challenge-box">
+                <div class="challenge-title">Thách thức 4: Tổ chức và lưu trữ tài liệu ban đầu bị rời rạc</div>
+                <div class="solution-title">
+                    <strong>Giải pháp:</strong> Thiết lập lại toàn bộ cây thư mục trên Google Drive theo cấu trúc logic (nội dung, phiên bản, minh chứng) và hướng dẫn nhóm đặt tên file thống nhất.
+                </div>
+            </div>
+
+            <div class="general-review">
+                <strong>Đánh giá chung:</strong> Những thách thức trên không chỉ là trở ngại mà còn là cơ hội giúp em rèn luyện kỹ năng giải quyết vấn đề, nâng cao tư duy thích nghi trong môi trường số. Việc chủ động tìm giải pháp đã giúp nhóm hoàn thành tốt mục tiêu và tối ưu hóa hiệu suất làm việc chung.
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

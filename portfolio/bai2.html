@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 2: Tìm hiểu và đánh giá thông tin học thuật</title>
+    <style>
+        :root {
+            --primary-color: #0f172a;
+            --accent-color: #2563eb;
+            --accent-success: #16a34a;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Nút quay lại trang chủ */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+            margin-bottom: 30px;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Tiêu đề báo cáo */
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        header h2 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #94a3b8;
+            margin: 0 0 10px 0;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin: 0 0 20px 0;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .meta-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #334155;
+            padding-top: 20px;
+            font-size: 0.95rem;
+            color: #cbd5e1;
+        }
+
+        /* Khung nội dung */
+        .section-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            color: var(--text-dark);
+            margin-top: 0;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 10px;
+        }
+
+        .theme-box {
+            background-color: #f1f5f9;
+            border-left: 4px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Danh mục tài liệu tham khảo */
+        .doc-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .doc-list li {
+            position: relative;
+            padding: 12px 12px 12px 30px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .doc-list li:last-child {
+            border-bottom: none;
+        }
+
+        .doc-list li::before {
+            content: "•";
+            position: absolute;
+            left: 10px;
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            top: 6px;
+        }
+
+        .doc-category {
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+
+        /* Tối ưu hóa hiển thị Bảng dữ liệu */
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 14px 16px;
+            border-bottom: 2px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #f8fafc;
+        }
+
+        /* Badge phân loại độ tin cậy */
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .badge-rank-1 {
+            background-color: rgba(37, 99, 235, 0.1);
+            color: var(--accent-color);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+        }
+
+        .badge-rank-2 {
+            background-color: rgba(22, 163, 74, 0.1);
+            color: var(--accent-success);
+            border: 1px solid rgba(22, 163, 74, 0.2);
+        }
+
+        /* Cột STT nhỏ gọn */
+        .col-stt { width: 5%; text-align: center; font-weight: 600; }
+        .col-author { width: 15%; font-weight: 500; }
+        .col-title { width: 18%; font-weight: 500; color: var(--text-dark); }
+        .col-publisher { width: 15%; }
+        .col-method { width: 15%; }
+        .col-citation { width: 15%; }
+        .col-update { width: 12%; }
+        .col-reliability { width: 10%; }
+
+        @media (max-width: 768px) {
+            header { padding: 20px; }
+            header h1 { font-size: 1.5rem; }
+            .meta-info { flex-direction: column; align-items: flex-start; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Nút quay lại trang chủ -->
+        <a href="index.html" class="back-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Quay lại trang chủ
+        </a>
+
+        <!-- Header báo cáo -->
+        <header>
+            <h2>Nhập môn công nghệ số và ứng dụng trí tuệ nhân tạo</h2>
+            <h1>Bài tập 2: Tìm hiểu và đánh giá thông tin học thuật</h1>
+            <div class="meta-info">
+                <div><strong>Người làm báo cáo:</strong> Tân Phương Anh</div>
+                <div><strong>Mã số sinh viên:</strong> 25050481</div>
+            </div>
+        </header>
+
+        <!-- Mục 1: Chủ đề lựa chọn -->
+        <div class="section-card">
+            <div class="section-title">1. Chủ đề lựa chọn</div>
+            <div class="theme-box">
+                Tác động của chuyển đổi số và ứng dụng phân tích dữ liệu đến hiệu quả hoạt động của doanh nghiệp SMEs tại các nước đang phát triển.
+            </div>
+        </div>
+
+        <!-- Mục 2: Danh mục tài liệu tham khảo -->
+        <div class="section-card">
+            <div class="section-title">2. Danh mục tài liệu tham khảo</div>
+            
+            <div class="doc-category">[Bài báo khoa học]</div>
+            <ul class="doc-list">
+                <li>Bharadwaj, A., El Sawy, O.A., Pavlou, P.A. and Venkatraman, N., 2013. Digital business strategy: toward a next generation of insights. <em>MIS Quarterly</em>, 37(2), pp. 471-482.</li>
+                <li>Bouwman, H., Nikou, S., Molina-Castillo, F.J. and de Reuver, M., 2018. The impact of digitalization on business models. <em>Journal of Business Research</em>, 91, pp. 105-113.</li>
+                <li>Horváth, D. and Szabó, R.Z., 2019. Driving forces and barriers of Industry 4.0: Do multinational and small and medium-sized sized companies have equal opportunities?. <em>Technological Forecasting and Social Change</em>, 146, pp. 119-132.</li>
+                <li>Li, L., Su, F., Zhang, W. and Mao, J.Y., 2018. Digital transformation by SME entrepreneurs: A capability perspective. <em>Information Systems Journal</em>, 28(6), pp. 1129-1157.</li>
+                <li>Nguyễn, M.T. và cộng sự, 2022. Các yếu tố ảnh hưởng đến chuyển đổi số trong doanh nghiệp nhỏ và vừa tại Việt Nam. <em>Tạp chí Kinh tế và Phát triển</em>, 298, pp. 45-55.</li>
+                <li>Vial, G., 2019. Understanding digital transformation: A review and a research agenda. <em>The Journal of Strategic Information Systems</em>, 28(2), pp. 118-144.</li>
+            </ul>
+
+            <div class="doc-category">[Sách chuyên khảo]</div>
+            <ul class="doc-list">
+                <li>Rogers, D.L., 2016. <em>The Digital Transformation Playbook: Rethink Your Business for the Digital Age</em>. New York: Columbia University Press.</li>
+                <li>Westerman, G., Bonnet, D. and McAfee, A., 2014. <em>Leading Digital: Turning Technology into Business Transformation</em>. Boston: Harvard Business Review Press.</li>
+            </ul>
+
+            <div class="doc-category">[Nguồn mở trên Internet (Báo cáo tổ chức)]</div>
+            <ul class="doc-list">
+                <li>OECD, 2021. <em>The Digital Transformation of SMEs</em>. [online] OECD Publishing. Available at: <a href="https://www.oecd.org/en/publications/the-digital-transformation-of-smes_bdb9256a-en.html" target="_blank" style="color: var(--accent-color); text-decoration: none;">Link báo cáo</a> [Accessed 22 March 2026].</li>
+                <li>World Bank, 2023. <em>Digital Progress and Trends Report 2023</em>. [online] World Bank Group. Available at: <a href="https://www.worldbank.org" target="_blank" style="color: var(--accent-color); text-decoration: none;">Link trang chủ World Bank</a> [Accessed 22 March 2026].</li>
+            </ul>
+        </div>
+
+        <!-- Mục 4: Bảng tổng hợp (Gộp tối ưu hóa cả dữ liệu gốc của bảng 3 và bảng 4 cho gọn gàng, khoa học) -->
+        <div class="section-card">
+            <div class="section-title">3 & 4. Bảng tổng hợp & Đánh giá độ tin cậy của các nguồn thông tin</div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="col-stt">STT</th>
+                            <th class="col-title">Nguồn thông tin / Tên tài liệu</th>
+                            <th class="col-author">Tác giả & Năm</th>
+                            <th class="col-publisher">Cơ quan xuất bản</th>
+                            <th class="col-method">Phương pháp nghiên cứu</th>
+                            <th class="col-citation">Trích dẫn & Ý nghĩa</th>
+                            <th class="col-update">Tính cập nhật</th>
+                            <th class="col-reliability">Độ tin cậy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="col-stt">1</td>
+                            <td class="col-title">Digital business strategy: toward a next generation of insights.</td>
+                            <td class="col-author">Bharadwaj et al. (2013)</td>
+                            <td>MIS Quarterly (Tạp chí hàng đầu thế giới về Hệ thống thông tin).</td>
+                            <td>Conceptual Framework: Xây dựng mô hình lý thuyết về chiến lược kinh doanh số.</td>
+                            <td>Với hơn 5000 trích dẫn, bài báo khoa học này có tầm ảnh hưởng thay đổi tư duy ngành.</td>
+                            <td>Tuy xuất bản 2013 nhưng giá trị nền tảng vẫn không thay đổi.</td>
+                            <td><span class="badge badge-rank-1">Rất cao<br>(Xếp hạng 1)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="col-stt">2</td>
+                            <td class="col-title">The impact of digitalization on business models. Journal of Business Research.</td>
+                            <td class="col-author">Bouwman et al. (2018)</td>
+                            <td>Journal of Business Research (Q1, ScienceDirect).</td>
+                            <td>Structural Equation Modeling (SEM): Kiểm định mối quan hệ giữa số hóa và mô hình kinh doanh.</td>
+                            <td>Phương pháp toán kinh tế rất chặt chẽ, phù hợp ngành Phân tích dữ liệu. Cung cấp bằng chứng thực nghiệm mạnh mẽ.</td>
+                            <td>Cung cấp bằng chứng thực nghiệm mạnh mẽ.</td>
+                            <td><span class="badge badge-rank-2">Cao<br>(Xếp hạng 2)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="col-stt">3</td>
+                            <td class="col-title">Driving forces and barriers of Industry 4.0: Do multinational and small and medium-sized sized companies have equal opportunities?.</td>
+                            <td class="col-author">Horváth & Szabó (2019)</td>
+                            <td>Technological Forecasting and Social Change (Q1).</td>
+                            <td>Empirical Survey: Khảo sát thực nghiệm về rào cản công nghệ Industry 4.0 đối với SMEs.</td>
+                            <td>Đặc biệt hữu ích cho việc phân tích các rào cản chính sách.</td>
+                            <td>Cập nhật các công nghệ mới nhất của Cách mạng CN 4.0.</td>
+                            <td><span class="badge badge-rank-2">Cao<br>(Xếp hạng 2)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="col-stt">4</td>
+                            <td class="col-title">Digital transformation by SME entrepreneurs: A capability perspective.</td>
+                            <td class="col-author">Li, L. et al. (2018)</td>
+                            <td>Information Systems Journal (Q1, Wiley).</td>
+                            <td>Multiple Case Studies: Phân tích sâu 4 SMEs để tìm hiểu quá trình chuyển đổi năng lực.</td>
+                            <td>Được giới học thuật đánh giá cao về tính thực tiễn cho doanh nghiệp nhỏ.</td>
+                            <td>Phù hợp với xu hướng số hóa toàn cầu của thập kỷ này.</td>
+                            <td><span class="badge badge-rank-2">Cao<br>(Xếp hạng 2)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="col-stt">5</td>
+                            <td class="col-title">Các yếu tố ảnh hưởng đến chuyển đổi số trong doanh nghiệp nhỏ và vừa tại Việt Nam.</td>
+                            <td class="col-author">Nguyễn và cộng sự (2022)</td>
+                            <td>Tạp chí Kinh tế và Phát triển (ĐH Kinh tế Quốc dân).</td>
+                            <td>Định lượng (Quantitative): Hồi quy Logit/OLS trên bộ dữ liệu khảo sát 500+ SMEs tại Việt Nam.</td>
+                            <td>Trong phạm vi nghiên cứu nội địa và các hội thảo chính sách tại Việt Nam.</td>
+                            <td>Phản ánh thực trạng doanh nghiệp Việt Nam sau đại dịch.</td>
+                            <td><span class="badge badge-rank-2">Cao<br>(Xếp hạng 2)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="col-stt">6</td>
+                            <td class="col-title">Understanding digital transformation: A review and a research agenda.</td>
+                            <td class="col-author">Vial, G. (2019)</td>
+                            <td>Journal of Strategic Information Systems (Q1, Elsevier).</td>
+                            <td>Systematic Literature Review: Hệ thống hóa 282 bài báo để xây dựng khung lý thuyết.</td>
+                            <td>Là bài báo "gối đầu giường" về chuyển đổi số với hơn 3500 trích dẫn.</td>
+                            <td>Khung lý thuyết vẫn đang được áp dụng phổ biến hiện nay.</td>
+                            <td><span class="badge badge-rank-1">Rất cao<br>(Xếp hạng 1)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="col-stt">7</td>
+                            <td class="col-title">The Digital Transformation Playbook: Rethink Your Business for the Digital Age.</td>
+                            <td class="col-author">Rogers, D.L. (2016)</td>
+                            <td>Columbia University Press (Nhà xuất bản đại học danh tiếng).</td>
+                            <td>Qualitative & Case Analysis: Tổng hợp từ thực tiễn tư vấn chiến lược tại các tập đoàn lớn.</td>
+                            <td>Trong giới doanh nhân và hoạch định chiến lược thực hành.</td>
+                            <td>Các nguyên tắc cốt lõi về dữ liệu vẫn còn nguyên giá trị.</td>
+                            <td><span class="badge badge-rank-2">Cao<br>(Xếp hạng 2)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="col-stt">8</td>
+                            <td class="col-title">Leading Digital: Turning Technology into Business Transformation.</td>
+                            <td class="col-author">Westerman et al. (2014)</td>
+                            <td>Harvard Business Review Press (Đơn vị uy tín nhất về quản trị).</td>
+                            <td>Qualitative Research: Phỏng vấn sâu lãnh đạo các doanh nghiệp thành công về số hóa.</td>
+                            <td>Thường xuyên được trích dẫn trong các báo cáo chính sách kinh tế.</td>
+                            <td>Là tài liệu tham khảo chuẩn mực về năng lực lãnh đạo số.</td>
+                            <td><span class="badge badge-rank-2">Cao<br>(Xếp hạng 2)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="col-stt">9</td>
+                            <td class="col-title">The Digital Transformation of SMEs.</td>
+                            <td class="col-author">OECD (2021)</td>
+                            <td>Tổ chức Hợp tác và Phát triển Kinh tế.</td>
+                            <td>Comparative Policy Analysis: So sánh khung pháp lý và chính sách hỗ trợ SMEs giữa các quốc gia.</td>
+                            <td>Là căn cứ quan trọng để đề xuất giải pháp chính sách cho chính phủ.</td>
+                            <td>Phân tích sâu về lộ trình phục hồi kinh tế số giai đoạn 2021-2025.</td>
+                            <td><span class="badge badge-rank-1">Rất cao<br>(Xếp hạng 1)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="col-stt">10</td>
+                            <td class="col-title">Digital Progress and Trends Report 2023.</td>
+                            <td class="col-author">World Bank (2023)</td>
+                            <td>Ngân hàng Thế giới (Tổ chức tài chính quốc tế uy tín nhất).</td>
+                            <td>Big Data & Macro Analysis: Tổng hợp dữ liệu vĩ mô toàn cầu và các chỉ số kinh tế số.</td>
+                            <td>Là nguồn số liệu chuẩn mực cho tất cả các nghiên cứu chính sách.</td>
+                            <td>Báo cáo vừa phát hành, chứa các số liệu mới nhất sau năm 2022.</td>
+                            <td><span class="badge badge-rank-1">Rất cao<br>(Xếp hạng 1)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

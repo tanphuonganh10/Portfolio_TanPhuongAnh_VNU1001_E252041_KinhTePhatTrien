@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 3: Thực Hành Viết Prompt Hiệu Quả | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==================== 1. HỆ MÀU SẮC CÔNG NGHỆ (DIGITAL BLUE & TEAL) ==================== */
+        :root {
+            --bg-global: #F4F7FA;       /* Nền chính - xanh xám nhạt dịu mắt */
+            --bg-card: #FFFFFF;         /* Nền thẻ - trắng tinh khôi */
+            --primary: #1E3A8A;         /* Xanh chàm đậm - tạo chiều sâu */
+            --primary-light: #3B82F6;   /* Xanh dương sáng - màu công nghệ */
+            --accent: #0D9488;          /* Xanh ngọc lục bảo (Teal) - điểm nhấn sinh động */
+            --accent-light: #CCFBF1;    /* Xanh ngọc nhạt làm nền bổ trợ */
+            --text-main: #1E293B;       /* Chữ chính - xám đen Slate */
+            --text-muted: #64748B;      /* Chữ phụ - xám tro */
+            --bg-output: #0F172A;       /* Nền hộp kết quả AI - đen đậm sang trọng */
+            --text-output: #E2E8F0;     /* Chữ trong hộp kết quả AI */
+            
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 25px -5px rgba(30, 58, 138, 0.08);
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        /* ==================== 2. THIẾT LẬP NỀN TẢNG ==================== */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-global);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 120px 20px 60px 20px;
+        }
+
+        /* ==================== 3. THANH ĐIỀU HƯỚNG FIXED ==================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+            box-shadow: var(--shadow-sm);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .btn-back {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .btn-back:hover {
+            color: var(--primary);
+            transform: translateX(-3px);
+        }
+
+        /* ==================== 4. TIÊU ĐỀ CHÍNH BÀI VIẾT ==================== */
+        .hero-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-badge {
+            display: inline-block;
+            background-color: var(--accent-light);
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 15px;
+        }
+
+        .page-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0 0 10px 0;
+            line-height: 1.2;
+        }
+
+        .page-subtitle {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ==================== 5. BỐ CỤC KHỐI NỘI DUNG CHUNG ==================== */
+        .card-section {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-top: 0;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 24px;
+            background-color: var(--accent);
+            border-radius: 10px;
+        }
+
+        /* ==================== PHẦN I: LƯỚI TÁC VỤ HỌC TẬP ==================== */
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .task-card {
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 25px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+            border-color: var(--primary-light);
+        }
+
+        .task-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-light), var(--accent));
+        }
+
+        .task-num {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .task-name {
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin: 0 0 15px 0;
+            font-weight: 700;
+        }
+
+        .meta-label {
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            margin-top: 12px;
+            display: block;
+        }
+
+        .task-card ul {
+            margin: 5px 0;
+            padding-left: 18px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* ==================== PHẦN II: KHỐI SO SÁNH PHIÊN BẢN PROMPT ==================== */
+        .prompt-version-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .prompt-title-group {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .prompt-box {
+            display: flex;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .prompt-label {
+            width: 120px;
+            padding: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+
+        .prompt-label.basic { background-color: #e2e8f0; color: #475569; }
+        .prompt-label.improved { background-color: #dbeafe; color: #1d4ed8; }
+        .prompt-label.advanced { background-color: var(--accent-light); color: var(--accent); }
+
+        .prompt-text {
+            padding: 12px 20px;
+            background-color: #f8fafc;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            flex-grow: 1;
+            margin: 0;
+        }
+
+        /* ==================== PHẦN III: BẢNG TIÊU CHÍ SO SÁNH ==================== */
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: var(--radius-md);
+            border: 1px solid #e2e8f0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 15px 20px;
+            font-weight: 600;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #e2e8f0;
+            background-color: #ffffff;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+
+        .badge-rating {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .badge-rating.low { background-color: #f1f5f9; color: #475569; }
+        .badge-rating.mid { background-color: #e0f2fe; color: #0369a1; }
+        .badge-rating.high { background-color: #d1fae5; color: #065f46; }
+
+        /* ==================== KHỐI MINH CHỨNG OUTPUT CHATGPT ==================== */
+        .output-header {
+            background-color: #1e293b;
+            color: #94a3b8;
+            padding: 10px 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            border-radius: var(--radius-md) var(--radius-md) 0 0;
+            margin-top: 25px;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .ai-terminal {
+            background-color: var(--bg-output);
+            color: var(--text-output);
+            padding: 25px;
+            border-radius: 0 0 var(--radius-md) var(--radius-md);
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .ai-terminal ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .ai-terminal li {
+            margin-bottom: 10px;
+        }
+
+        .level-title {
+            color: #38bdf8;
+            font-weight: 700;
+            margin-top: 15px;
+            display: block;
+        }
+
+        .answer-key {
+            background-color: rgba(13, 148, 136, 0.2);
+            border-left: 3px solid var(--accent);
+            padding: 8px 15px;
+            margin: 10px 0;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.9rem;
+        }
+
+        /* ==================== PHẦN IV & V: NGUYÊN TẮC / KỸ THUẬT ==================== */
+        .principles-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .principle-box {
+            background-color: #f8fafc;
+            border-top: 4px solid var(--primary-light);
+            border-radius: var(--radius-md);
+            padding: 20px;
+        }
+
+        .principle-box.tech {
+            border-top-color: var(--accent);
+            background-color: #f0fdfa;
+        }
+
+        .principle-box h4 {
+            margin: 0 0 10px 0;
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .principle-box p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* ==================== 6. CHÂN TRANG ==================== */
+        footer {
+            background-color: var(--primary);
+            color: #ffffff;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9rem;
+            border-radius: 30px 30px 0 0;
+            margin-top: 50px;
+        }
+
+        footer p { margin: 5px 0; }
+
+        @media (max-width: 768px) {
+            .container { padding-top: 90px; }
+            .page-title { font-size: 2rem; }
+            .card-section { padding: 25px; }
+            .prompt-box { flex-direction: column; }
+            .prompt-label { width: 100%; padding: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR -->
+    <header>
+        <div class="logo">Digital Portfolio</div>
+        <a href="index.html#projects" class="btn-back">← Quay lại Trang chủ</a>
+    </header>
+
+    <div class="container">
+        
+        <!-- HERO TITLE -->
+        <div class="hero-section">
+            <span class="page-badge">Bài tập thực hành 3</span>
+            <h1 class="page-title">Thực Hành Viết Prompt Hiệu Quả<br>Cho Các Tác Vụ Học Tập</h1>
+            <p class="page-subtitle">Phương pháp tối ưu hóa năng lực tương tác giữa người học và Trí tuệ nhân tạo (AI)</p>
+        </div>
+
+        <!-- PHẦN I -->
+        <div class="card-section">
+            <h2 class="section-title">I. Lựa Chọn Và Phân Tích Tác Vụ Học Tập</h2>
+            <div class="task-grid">
+                
+                <!-- Tác vụ 1 -->
+                <div class="task-card">
+                    <span class="task-num">Tác vụ 1</span>
+                    <h3 class="task-name">Tóm Tắt Tài Liệu Học Thuật</h3>
+                    <p style="font-size:0.9rem; font-style:italic; margin-top:0;">Đề tài: "Tác động của chuyển đổi số đến năng suất lao động tại Việt Nam"</p>
+                    
+                    <span class="meta-label">Bối cảnh:</span>
+                    <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">Tài liệu dài 30 trang cần nắm nhanh ý chính.</p>
+                    
+                    <span class="meta-label">Yêu cầu:</span>
+                    <ul>
+                        <li>Giữ tính khách quan tối đa.</li>
+                        <li>Đủ: Giả thuyết, phương pháp, dữ liệu, kết luận.</li>
+                        <li>Diễn đạt cô đọng, ngắn gọn.</li>
+                    </ul>
+                    
+                    <span class="meta-label">Mục đích & Thử thách:</span>
+                    <ul>
+                        <li><strong>Mục đích:</strong> Tiết kiệm thời gian, lọc kiến thức cốt lõi.</li>
+                        <li><strong>Thử thách:</strong> Dễ bị sa đà liệt kê chi tiết hoặc hiểu sai số liệu phức tạp.</li>
+                    </ul>
+                </div>
+
+                <!-- Tác vụ 2 -->
+                <div class="task-card">
+                    <span class="task-num">Tác vụ 2</span>
+                    <h3 class="task-name">Giải Thích Khái Niệm Phức Tạp</h3>
+                    <p style="font-size:0.9rem; font-style:italic; margin-top:0;">Từ khóa: Khái niệm Lạm phát trong Kinh tế vĩ mô</p>
+                    
+                    <span class="meta-label">Yêu cầu:</span>
+                    <ul>
+                        <li>Cấu trúc chuẩn: Định nghĩa → Nguyên nhân → Hệ quả.</li>
+                        <li>Ví dụ gần gũi: Giá bát phở, lương thực tế.</li>
+                        <li>Phân loại: Lạm phát do cầu kéo, chi phí đẩy, phi mã...</li>
+                    </ul>
+                    
+                    <span class="meta-label">Mục đích & Thử thách:</span>
+                    <ul>
+                        <li><strong>Mục đích:</strong> Thấu hiểu bản chất kinh tế và biến động thị trường.</li>
+                        <li><strong>Thử thách:</strong> Hàn lâm hóa thuật ngữ khó hoặc thiếu cái nhìn đa chiều.</li>
+                    </ul>
+                </div>
+
+                <!-- Tác vụ 3 -->
+                <div class="task-card">
+                    <span class="task-num">Tác vụ 3</span>
+                    <h3 class="task-name">Tạo Bộ Câu Hỏi Ôn Tập</h3>
+                    <p style="font-size:0.9rem; font-style:italic; margin-top:0;">Nội dung: Hệ thống câu hỏi ôn tập Kinh tế vĩ mô</p>
+                    
+                    <span class="meta-label">Yêu cầu:</span>
+                    <ul>
+                        <li>Bao phủ toàn đề cương, tránh học tủ.</li>
+                        <li>Phối hợp: Câu hỏi định nghĩa, cơ chế và phân tích.</li>
+                        <li>Có sẵn đáp án và giải thích để đối chiếu.</li>
+                    </ul>
+                    
+                    <span class="meta-label">Mục đích & Thử thách:</span>
+                    <ul>
+                        <li><strong>Mục đích:</strong> Chuyển từ đọc hiểu thụ động sang vận dụng chủ động.</li>
+                        <li><strong>Thử thách:</strong> Đặt câu hỏi quá dễ hoặc cấu trúc bị rời rạc thiếu tổng thể.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- PHẦN II -->
+        <div class="card-section">
+            <h2 class="section-title">II. Xây Dựng Các Phiên Bản Prompt</h2>
+            
+            <!-- Group 1 -->
+            <div class="prompt-version-container">
+                <div class="prompt-title-group">1. Tác vụ: Tóm tắt tài liệu học thuật</div>
+                <div class="prompt-box">
+                    <div class="prompt-label basic">Cơ bản</div>
+                    <p class="prompt-text">"Hãy tóm tắt văn bản sau cho tôi."</p>
+                </div>
+                <div class="prompt-box">
+                    <div class="prompt-label improved">Cải tiến</div>
+                    <p class="prompt-text">"Tóm tắt văn bản dưới đây trong khoảng 300 chữ. Hãy sử dụng các đầu dòng để liệt kê các ý chính và kết luận quan trọng nhất."</p>
+                </div>
+                <div class="prompt-box">
+                    <div class="prompt-label advanced">Nâng cao</div>
+                    <p class="prompt-text">"Bạn là một chuyên gia phân tích dữ liệu kinh tế. Hãy đọc tài liệu dưới đây và tóm tắt theo cấu trúc: 1. Mục tiêu nghiên cứu, 2. Phương pháp, 3. Kết quả chính, 4. Hàm ý chính sách. Hãy trình bày dưới dạng danh sách gạch đầu dòng."</p>
+                </div>
+            </div>
+
+            <!-- Group 2 -->
+            <div class="prompt-version-container" style="margin-top:20px;">
+                <div class="prompt-title-group">2. Tác vụ: Giải thích khái niệm phức tạp</div>
+                <div class="prompt-box">
+                    <div class="prompt-label basic">Cơ bản</div>
+                    <p class="prompt-text">"Giải thích về khái niệm lạm phát."</p>
+                </div>
+                <div class="prompt-box">
+                    <div class="prompt-label improved">Cải tiến</div>
+                    <p class="prompt-text">"Giải thích khái niệm lạm phát cho một sinh viên năm nhất ngành kinh tế, sử dụng các ví dụ thực tế tại Việt Nam."</p>
+                </div>
+                <div class="prompt-box">
+                    <div class="prompt-label advanced">Nâng cao</div>
+                    <p class="prompt-text">"Bạn là một giảng viên đại học có khả năng biến các khái niệm khó trở nên dễ hiểu. Hãy giải thích khái niệm 'Lạm phát' cho một sinh viên năm nhất. Sử dụng một ví dụ thực tế hoặc phép ẩn dụ (ví dụ: bánh mì). Cấu trúc phản hồi gồm: Định nghĩa, Ví dụ minh họa, và Tác động đến đời sống."</p>
+                </div>
+            </div>
+
+            <!-- Group 3 -->
+            <div class="prompt-version-container" style="margin-top:20px;">
+                <div class="prompt-title-group">3. Tác vụ: Tạo bộ câu hỏi ôn tập</div>
+                <div class="prompt-box">
+                    <div class="prompt-label basic">Cơ bản</div>
+                    <p class="prompt-text">"Tạo 5 câu hỏi về chủ đề kinh tế vĩ mô."</p>
+                </div>
+                <div class="prompt-box">
+                    <div class="prompt-label improved">Cải tiến</div>
+                    <p class="prompt-text">"Dựa trên nội dung về chương 'Thị trường tiền tệ', hãy tạo 5 câu hỏi trắc nghiệm có kèm đáp án."</p>
+                </div>
+                <div class="prompt-box">
+                    <div class="prompt-label advanced">Nâng cao</div>
+                    <p class="prompt-text">"Bạn là chuyên gia thiết kế đề thi đại học. Dựa trên nội dung chương 5 tài liệu tôi cung cấp, hãy tạo 5 câu hỏi trắc nghiệm phân loại theo thang đo Bloom: 2 câu nhận biết, 2 câu thông hiểu và 1 câu vận dụng cao. Sau mỗi câu hỏi, hãy giải thích ngắn gọn tại sao đáp án đó là đúng."</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHẦN III -->
+        <div class="card-section">
+            <h2 class="section-title">III. Thử Nghiệm Và So Sánh Kết Quả</h2>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tiêu chí đánh giá</th>
+                            <th>Prompt Cơ bản</th>
+                            <th>Prompt Cải tiến</th>
+                            <th>Prompt Nâng cao</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Độ chính xác</strong></td>
+                            <td><span class="badge-rating low">Trung bình</span> đôi khi lạc đề.</td>
+                            <td><span class="badge-rating mid">Cao</span> bám sát yêu cầu.</td>
+                            <td><span class="badge-rating high">Rất cao</span> đúng ngữ cảnh.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Định dạng</strong></td>
+                            <td>Văn bản thô, khó theo dõi.</td>
+                            <td>Có cấu trúc, dễ đọc.</td>
+                            <td>Chuyên nghiệp (Bảng, danh mục).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Độ sâu kiến thức</strong></td>
+                            <td>Chỉ dừng ở mức bề mặt.</td>
+                            <td>Có sự kết nối dữ liệu.</td>
+                            <td>Có tư duy phản biện, logic sâu.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- MINH CHỨNG OUTPUT CHATGPT -->
+            <h3 style="font-family:'Space Grotesk', sans-serif; color:var(--primary); margin-top:35px; margin-bottom:10px;">Minh chứng kết quả từ ChatGPT (Tác vụ tạo bộ câu hỏi ôn tập)</h3>
+            
+            <!-- Output 1 -->
+            <div class="output-header">
+                <span>Giao diện kết quả AI</span>
+                <span>Prompt Cơ bản</span>
+            </div>
+            <div class="ai-terminal">
+                <ul>
+                    <li>Những yếu tố nào ảnh hưởng đến tăng trưởng kinh tế của một quốc gia trong dài hạn?</li>
+                    <li>Chính sách tài khóa và chính sách tiền tệ khác nhau như thế nào trong việc ổn định nền kinh tế?</li>
+                    <li>Lạm phát là gì và những nguyên nhân chính gây ra lạm phát là gì?</li>
+                    <li>Tỷ lệ thất nghiệp ảnh hưởng ra sao đến nền kinh tế và đời sống xã hội?</li>
+                    <li>Tại sao cán cân thương mại lại quan trọng đối với sự ổn định kinh tế vĩ mô của một quốc gia?</li>
+                </ul>
+            </div>
+
+            <!-- Output 2 -->
+            <div class="output-header">
+                <span>Giao diện kết quả AI</span>
+                <span>Prompt Cải tiến</span>
+            </div>
+            <div class="ai-terminal">
+                <ul>
+                    <li><strong>Câu 1:</strong> Thị trường tiền tệ là gì?<br>A. Nơi mua bán các loại cổ phiếu dài hạn | B. Nơi giao dịch các công cụ tài chính ngắn hạn | C. Nơi trao đổi hàng hóa quốc tế | D. Nơi giao dịch bất động sản</li>
+                    <li><strong>Câu 2:</strong> Công cụ nào sau đây thuộc thị trường tiền tệ?<br>A. Trái phiếu dài hạn | B. Cổ phiếu thường | C. Tín phiếu kho bạc | D. Bất động sản</li>
+                    <li><strong>Câu 3:</strong> Mục tiêu chính của thị trường tiền tệ là gì?<br>A. Tăng trưởng dài hạn cho doanh nghiệp | B. Cung cấp vốn ngắn hạn và đảm bảo thanh khoản | C. Tăng giá cổ phiếu | D. Giảm thuế cho doanh nghiệp</li>
+                    <li><strong>Câu 4:</strong> Ngân hàng trung ương sử dụng công cụ nào để điều tiết thị trường tiền tệ?<br>A. Chính sách thuế | B. Chính sách thương mại | C. Nghiệp vụ thị trường mở | D. Chính sách lao động</li>
+                    <li><strong>Câu 5:</strong> Khi cung tiền tăng nhanh hơn cầu tiền, điều gì có thể xảy ra?<br>A. Lãi suất tăng mạnh | B. Lãi suất giảm | C. Thất nghiệp tăng ngay lập tức | D. Xuất khẩu giảm</li>
+                </ul>
+                <div class="answer-key"><strong>Đáp án:</strong> 1. B | 2. C | 3. B | 4. C | 5. B</div>
+            </div>
+
+            <!-- Output 3 -->
+            <div class="output-header">
+                <span>Giao diện kết quả AI</span>
+                <span>Prompt Nâng cao</span>
+            </div>
+            <div class="ai-terminal">
+                <span class="level-title">• Mức 1: Nhận biết (Remember)</span>
+                <p><strong>Câu 1:</strong> Thị trường tiền tệ chủ yếu giao dịch các công cụ tài chính có kỳ hạn bao lâu?<br>A. Trên 10 năm | B. Trên 5 năm | C. Dưới 1 năm | D. Không có kỳ hạn<br>
+                <span style="color:#2dd4bf;">→ Đáp án: C</span>. <em>Giải thích:</em> Thị trường tiền tệ chuyên giao dịch công cụ tài chính ngắn hạn dưới 1 năm.</p>
+                
+                <p><strong>Câu 2:</strong> Công cụ nào sau đây KHÔNG thuộc thị trường tiền tệ?<br>A. Tín phiếu kho bạc | B. Chứng chỉ tiền gửi | C. Thương phiếu | D. Cổ phiếu<br>
+                <span style="color:#2dd4bf;">→ Đáp án: D</span>. <em>Giải thích:</em> Cổ phiếu là công cụ dài hạn của thị trường vốn.</p>
+
+                <span class="level-title">• Mức 2: Thông hiểu (Understand)</span>
+                <p><strong>Câu 3:</strong> Vì sao thị trường tiền tệ đóng vai trò quan trọng đối với hệ thống tài chính?<br>A. Vì giúp tăng giá cổ phiếu | B. Vì cung cấp nguồn vốn dài hạn | C. Vì đảm bảo khả năng thanh khoản cho các tổ chức tài chính | D. Vì kiểm soát tỷ giá hối đoái trực tiếp<br>
+                <span style="color:#2dd4bf;">→ Đáp án: C</span>. <em>Giải thích:</em> Giúp các tổ chức vay/cho vay ngắn hạn để đảm bảo tính thanh khoản.</p>
+
+                <p><strong>Câu 4:</strong> Khi ngân hàng trung ương thực hiện bán tín phiếu trên thị trường mở, điều gì xảy ra?<br>A. Cung tiền tăng | B. Cung tiền giảm | C. Lãi suất giảm | D. Đầu tư tăng ngay lập tức<br>
+                <span style="color:#2dd4bf;">→ Đáp án: B</span>. <em>Giải thích:</em> Bán tín phiếu giúp hút tiền về lưu thông, giảm cung tiền.</p>
+
+                <span class="level-title">• Mức 3: Vận dụng cao (Analyze/Evaluate)</span>
+                <p><strong>Câu 5:</strong> Giả sử nền kinh tế đang đối mặt với lạm phát cao, ngân hàng trung ương muốn can thiệp thông qua thị trường tiền tệ. Biện pháp nào sau đây phù hợp nhất?<br>A. Mua vào trái phiếu chính phủ quy mô lớn | B. Giảm lãi suất điều hành | C. Bán ra tín phiếu và tăng lãi suất | D. Tăng chi tiêu công<br>
+                <span style="color:#2dd4bf;">→ Đáp án: C</span>. <em>Giải thích:</em> Thắt chặt tiền tệ bằng cách hút tiền về và tăng lãi suất nhằm giảm tổng cầu, kiềm chế lạm phát.</p>
+            </div>
+        </div>
+
+        <!-- PHẦN IV & V -->
+        <div class="card-section">
+            <h2 class="section-title">IV & V. Phân Tích Hiệu Quả & Tổng Hợp Nguyên Tắc Kỹ Thuật</h2>
+            
+            <p style="margin-top:0; color:var(--text-muted);">Tại sao cấu trúc nâng cao lại mang lại hiệu quả vượt trội? Dưới đây là mô hình phân tích cấu trúc của một câu lệnh hoàn hảo:</p>
+            
+            <div class="principles-container">
+                <div class="principle-box">
+                    <h4>1. Role (Gán vai trò)</h4>
+                    <p>Giới hạn vùng kiến thức chuyên môn của AI (Ví dụ: Giảng viên, Chuyên gia phân tích...) để dùng đúng văn phong.</p>
+                </div>
+                <div class="principle-box">
+                    <h4>2. Context (Ngữ cảnh)</h4>
+                    <p>Cung cấp nền tảng thông tin đi kèm, mục tiêu học tập cụ thể của người học.</p>
+                </div>
+                <div class="principle-box">
+                    <h4>3. Task (Nhiệm vụ cụ thể)</h4>
+                    <p>Sử dụng các động từ hành động rõ ràng và định lượng số lượng mong muốn thu về.</p>
+                </div>
+                <div class="principle-box">
+                    <h4>4. Format (Định dạng đầu ra)</h4>
+                    <p>Yêu cầu kết quả hiển thị dạng sơ đồ, bảng biểu, danh sách gạch đầu dòng để tối ưu trực quan.</p>
+                </div>
+            </div>
+
+            <h4 style="color:var(--primary); font-family:'Space Grotesk', sans-serif; margin-top:30px; margin-bottom:15px;">Kỹ thuật bổ trợ nâng cao:</h4>
+            <div class="principles-container">
+                <div class="principle-box tech">
+                    <h4>Few-shot Prompting</h4>
+                    <p>Cung cấp từ 1 đến 2 ví dụ mẫu chuẩn chỉnh để AI định hình "gu" thẩm mỹ và cấu trúc chuẩn xác theo yêu cầu.</p>
+                </div>
+                <div class="principle-box tech">
+                    <h4>Chain-of-Thought</h4>
+                    <p>Yêu cầu hệ thống AI thực hiện lập luận và "suy nghĩ từng bước" (Step-by-step) trước khi đưa ra kết quả cuối cùng.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="logo" style="color:#ffffff; margin-bottom:10px;">MyDigitalPortfolio.</div>
+        <p>Học phần: Nhập môn Công nghệ số & Trí tuệ nhân tạo</p>
+        <div style="opacity: 0.4; font-size: 0.75rem; margin-top:15px;">
+            © 2026 Made by Tân Phương Anh • Thiết kế giao diện khoa học tối ưu học tập
+        </div>
+    </footer>
+
+</body>
+</html>

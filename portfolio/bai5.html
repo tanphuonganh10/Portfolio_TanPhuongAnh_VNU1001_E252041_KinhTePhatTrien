@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 5: Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung</title>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --gemini-color: #1a73e8;
+            --dreamina-color: #ec4899;
+            --canva-color: #7d2ae8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Nút quay lại trang chủ */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+            margin-bottom: 30px;
+        }
+
+        .back-link:hover {
+            color: #0284c7;
+            border-color: #0284c7;
+            box-shadow: 0 2px 8px rgba(2, 132, 199, 0.1);
+        }
+
+        /* Banner tiêu đề hoành tráng */
+        header {
+            background: var(--primary-gradient);
+            color: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.2);
+        }
+
+        header h2 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #bae6fd;
+            margin: 0 0 10px 0;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin: 0;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        /* Khung nội dung chung */
+        .section-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+        }
+
+        .section-title {
+            font-size: 1.35rem;
+            color: var(--text-dark);
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 12px;
+        }
+
+        /* Khung hiển thị Prompt */
+        .prompt-box {
+            background-color: #f8fafc;
+            border-left: 4px solid #cbd5e1;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        
+        .prompt-box strong {
+            font-style: normal;
+            color: var(--text-dark);
+        }
+
+        /* Kết quả hiển thị văn bản mô phỏng AI */
+        .ai-output-box {
+            background-color: #fafafa;
+            border: 1px dashed #cbd5e1;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .ai-output-box h3 {
+            margin-top: 0;
+            color: var(--text-dark);
+            font-size: 1.15rem;
+        }
+
+        /* Nhãn công cụ AI */
+        .ai-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .badge-gemini { background-color: var(--gemini-color); }
+        .badge-dreamina { background-color: var(--dreamina-color); }
+        .badge-canva { background-color: var(--canva-color); }
+
+        /* Khung chứa ảnh và hiệu ứng tương tác */
+        .image-wrapper {
+            margin: 25px 0;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .image-container {
+            overflow: hidden;
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-link {
+            display: block;
+            width: 100%;
+            cursor: zoom-in;
+        }
+
+        .responsive-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Hover Zoom hiệu ứng */
+        .image-link:hover .responsive-img {
+            transform: scale(1.03);
+        }
+
+        .image-caption {
+            padding: 12px;
+            font-size: 0.9rem;
+            background: #f8fafc;
+            color: var(--text-muted);
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            font-weight: 500;
+        }
+
+        /* Grid hiển thị nhiều ảnh (Dreamina) */
+        .image-grid-2x2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        /* Khung liên kết sản phẩm cuối cùng */
+        .product-link-box {
+            background: linear-gradient(to right, #f0fdf4, #ecfdf5);
+            border: 1px solid #bbf7d0;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .product-link-box a {
+            color: #166534;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        /* Đoạn văn bản suy ngẫm phân tích */
+        .essay-text p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        @media (max-width: 768px) {
+            .image-grid-2x2 {
+                grid-template-columns: 1fr;
+            }
+            header { padding: 30px 20px; }
+            header h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Nút quay lại trang chủ -->
+        <a href="index.html" class="back-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Quay lại trang chủ
+        </a>
+
+        <!-- Header bài tập -->
+        <header>
+            <h2>Bài tập công nghệ số</h2>
+            <h1>SỬ DỤNG AI TẠO SINH ĐỂ HỖ TRỢ SÁNG TẠO NỘI DUNG</h1>
+        </header>
+
+        <!-- Chủ đề & Giới thiệu -->
+        <div class="section-card">
+            <div class="section-title">Chủ đề lựa chọn</div>
+            <p><strong>Chủ đề:</strong> Sử dụng AI trong lĩnh vực giáo dục và ngoại ngữ</p>
+            <p><strong>Giới thiệu:</strong> Trong thời đại công nghệ số, trí tuệ nhân tạo (AI) đang làm thay đổi mạnh mẽ cách con người học tập, đặc biệt trong lĩnh vực ngoại ngữ. Nhiều ứng dụng AI ra đời giúp việc học trở nên cá nhân hóa, linh hoạt và hiệu quả hơn.</p>
+        </div>
+
+        <!-- 1. Google Gemini -->
+        <div class="section-card">
+            <div class="section-title">1. Google Gemini (Công cụ AI tạo văn bản)</div>
+            <span class="ai-badge badge-gemini">Google Gemini</span>
+            
+            <div class="prompt-box">
+                <strong>Prompt đã sử dụng:</strong> "Giả sử bạn là sinh viên đại học năm nhất, hãy viết nội dung cho một bài viết với chủ đề giáo dục và ngoại ngữ nói chung, chia thành từng phần rõ ràng."
+            </div>
+
+            <div class="ai-output-box">
+                <h3>Kết quả tạo nội dung từ Gemini:</h3>
+                
+                <p><strong>1. Ngoại ngữ: Từ "Môn học" thành "Công cụ"</strong><br>
+                Ở đại học, ngoại ngữ không còn là những bài kiểm tra ngữ pháp trên giấy. Nó trở thành công cụ sinh tồn để đọc giáo trình quốc tế, tra cứu tài liệu chuyên ngành và tiếp cận kho tàng tri thức mà tiếng Việt chưa cập nhật kịp.</p>
+                
+                <p><strong>2. Giáo dục trong kỷ nguyên số</strong><br>
+                Giáo dục hiện đại không chỉ là nghe giảng, mà là kỹ năng tự học và lọc thông tin. Việc kết hợp ngoại ngữ với công nghệ (như AI, các nền tảng học trực tuyến) giúp chúng ta cá nhân hóa lộ trình học tập, không còn phụ thuộc hoàn toàn vào bài giảng trên lớp. Tư duy phân tích và khả năng sử dụng ngoại ngữ giúp bạn hiểu sâu hơn về các biến động của thế giới.</p>
+                
+                <p><strong>3. Bí kíp "vượt rào" cho tân sinh viên</strong><br>
+                • Học qua trải nghiệm: Đừng chỉ học từ vựng đơn thuần, hãy thử đọc các bài báo ngắn hoặc xem video về ngành mình đang học bằng tiếng nước ngoài.<br>
+                • Tận dụng kết nối: Tham gia các cộng đồng, diễn đàn quốc tế để luyện tập phản xạ và xây dựng mạng lưới chuyên môn ngay từ năm nhất.</p>
+                
+                <p><strong>Lời kết:</strong> Ngoại ngữ là đòn bẩy, giáo dục là nền tảng. Kết hợp được cả hai, chúng ta sẽ tự tin hơn trong hành trình trở thành những công dân toàn cầu bản lĩnh.</p>
+            </div>
+
+            <!-- Ảnh minh chứng giao diện Gemini -->
+            <div class="image-wrapper">
+                <div class="image-container">
+                    <a href="gemini_interface.png" target="_blank" class="image-link">
+                        <img src="gemini_interface.png" alt="Giao diện làm việc với Google Gemini" class="responsive-img">
+                    </a>
+                </div>
+                <div class="image-caption">Hình 1: Minh chứng quá trình nhập prompt và kết quả xuất ra trên giao diện Google Gemini</div>
+            </div>
+        </div>
+
+        <!-- 2. Dreamina AI -->
+        <div class="section-card">
+            <div class="section-title">2. Dreamina AI (Công cụ AI tạo hình ảnh)</div>
+            <span class="ai-badge badge-dreamina">Dreamina AI</span>
+
+            <div class="prompt-box">
+                <strong>Prompt đã sử dụng:</strong> "Tạo hình ảnh cho một bài viết về chủ đề giáo dục và ngoại ngữ"
+            </div>
+
+            <!-- Ảnh minh chứng giao diện Dreamina -->
+            <div class="image-wrapper">
+                <div class="image-container">
+                    <a href="dreamina_interface.png" target="_blank" class="image-link">
+                        <img src="dreamina_interface.png" alt="Giao diện làm việc với Dreamina AI" class="responsive-img">
+                    </a>
+                </div>
+                <div class="image-caption">Hình 2: Minh chứng quá trình phân tích ý tưởng (Intent Analysis) và kết quả tạo ảnh trên Dreamina AI</div>
+            </div>
+
+            <p style="margin-top: 25px; font-weight: 600;">Các tác phẩm hình ảnh độ phân giải cao được tạo ra bởi AI:</p>
+            
+            <!-- Grid 2x2 chứa 4 ảnh đơn lẻ kết quả -->
+            <div class="image-grid-2x2">
+                <div class="image-wrapper" style="margin:0;">
+                    <div class="image-container">
+                        <a href="dreamina1.png" target="_blank" class="image-link">
+                            <img src="dreamina1.png" alt="Phong cách trừu tượng" class="responsive-img">
+                        </a>
+                    </div>
+                    <div class="image-caption">Ý tưởng 1: Phong cách trừu tượng</div>
+                </div>
+                <div class="image-wrapper" style="margin:0;">
+                    <div class="image-container">
+                        <a href="dreamina2.png" target="_blank" class="image-link">
+                            <img src="dreamina2.png" alt="Lớp học hiện đại" class="responsive-img">
+                        </a>
+                    </div>
+                    <div class="image-caption">Ý tưởng 2: Lớp học hiện đại</div>
+                </div>
+                <div class="image-wrapper" style="margin:0;">
+                    <div class="image-container">
+                        <a href="dreamina3.png" target="_blank" class="image-link">
+                            <img src="dreamina3.png" alt="Giao tiếp toàn cầu" class="responsive-img">
+                        </a>
+                    </div>
+                    <div class="image-caption">Ý tưởng 3: Giao tiếp toàn cầu</div>
+                </div>
+                <div class="image-wrapper" style="margin:0;">
+                    <div class="image-container">
+                        <a href="dreamina4.png" target="_blank" class="image-link">
+                            <img src="dreamina4.png" alt="Hành trình cá nhân" class="responsive-img">
+                        </a>
+                    </div>
+                    <div class="image-caption">Ý tưởng 4: Hành trình cá nhân</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Canva AI -->
+        <div class="section-card">
+            <div class="section-title">3. Canva AI (Công cụ AI hỗ trợ thiết kế Infographic)</div>
+            <span class="ai-badge badge-canva">Canva AI</span>
+
+            <div class="prompt-box">
+                <strong>Prompt đã sử dụng:</strong> "Tạo một infographic cho chủ đề giáo dục và ngoại ngữ với các hình ảnh và nội dung sau đây: [Chèn toàn bộ nội dung văn bản từ Gemini và 4 hình ảnh từ Dreamina vào luồng chat]"
+            </div>
+
+            <!-- Ảnh minh chứng quá trình thiết kế trên Canva -->
+            <div class="image-wrapper">
+                <div class="image-container">
+                    <a href="canva_prompt.png" target="_blank" class="image-link">
+                        <img src="canva_prompt.png" alt="Nhập văn bản nội dung trên Canva AI" class="responsive-img">
+                    </a>
+                </div>
+                <div class="image-caption">Hình 3: Gửi dữ liệu nội dung văn bản và hình ảnh minh họa đầu vào cho Canva AI</div>
+            </div>
+
+            <div class="image-wrapper">
+                <div class="image-container">
+                    <a href="canva_output.png" target="_blank" class="image-link">
+                        <img src="canva_output.png" alt="Các mẫu template Canva AI đề xuất" class="responsive-img">
+                    </a>
+                </div>
+                <div class="image-caption">Hình 4: Hệ thống Canva AI tự động phân tích và trả về 4 mẫu thiết kế Infographic khác nhau</div>
+            </div>
+
+            <!-- Sản phẩm cuối cùng -->
+            <div class="image-wrapper" style="max-width: 450px; margin: 30px auto;">
+                <div class="image-container">
+                    <a href="canva_final.png" target="_blank" class="image-link">
+                        <img src="canva_final.png" alt="Sản phẩm Infographic cuối cùng" class="responsive-img">
+                    </a>
+                </div>
+                <div class="image-caption">Hình 5: Ấn phẩm Infographic truyền thông hoàn chỉnh - "Hành trang đại học"</div>
+            </div>
+
+            <div class="product-link-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                <span><strong>Đường dẫn xem sản phẩm:</strong> <a href="#" target="_blank">Link: sản phẩm cuối cùng</a></span>
+            </div>
+        </div>
+
+        <!-- 4. Vai trò của AI trong sáng tạo -->
+        <div class="section-card essay-text">
+            <div class="section-title">4. Vai trò của AI trong quá trình sáng tạo nội dung</div>
+            
+            <p>AI hiện nay đóng vai trò như một "trợ lý vạn năng" với khả năng tổng hợp dữ liệu và gợi mở ý tưởng cực nhanh, giúp chúng ta vượt qua nỗi sợ "trang giấy trắng" hay các lỗi kỹ thuật về ngôn ngữ. Tuy nhiên, nó vẫn tồn tại những hạn chế lớn về mặt cảm xúc và trải nghiệm cá nhân; AI có thể mô phỏng phong cách nhưng không thể thay thế được sự rung động chân thực hay những góc nhìn độc bản vốn chỉ có từ tư duy con người.</p>
+            
+            <p>Trong quy trình sáng tạo thực tế, AI đã thay đổi cách mình làm việc từ tư duy độc thoại sang đối thoại, nơi mình dùng công nghệ để "brainstorm" bộ khung và giải thích các khái niệm phức tạp trước khi bắt tay vào viết. Việc này giúp rút ngắn đáng kể thời gian nghiên cứu và tinh chỉnh câu chữ, chuyển trọng tâm của người sáng tạo từ việc thực thi thủ công sang việc quản lý ý tưởng và kiểm soát chất lượng nội dung cuối cùng.</p>
+            
+            <p>Tuy nhiên, sự bùng nổ của AI cũng đặt ra những thách thức đạo đức nghiêm trọng, đặc biệt là ranh giới giữa việc "hỗ trợ" và "đạo văn" trong môi trường học thuật. Chúng ta cần sự minh bạch tuyệt đối về mức độ can thiệp của máy móc, đồng thời phải luôn tỉnh táo để nhận diện các định kiến tiềm ẩn trong dữ liệu AI, nhằm bảo vệ tính nguyên bản và giá trị cốt lõi của sự sáng tạo con người.</p>
+        </div>
+    </div>
+
+</body>
+</html>
